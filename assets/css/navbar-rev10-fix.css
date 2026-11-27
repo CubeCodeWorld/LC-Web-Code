@@ -1,0 +1,22 @@
+/* LC WEB CODE - Revision 10: restored scrolling and WhatsApp Business contacts. */
+/* Only JavaScript's native window.scrollTo uses smooth behavior: avoids CSS + JS
+   double-smoothing, which can make wheel/trackpad scroll seem unresponsive. */
+html { scroll-behavior:auto!important; }
+html:not(.no-scroll) { height:auto!important; position:static!important; overflow-y:auto!important; }
+html.no-scroll { height:auto!important; position:static!important; overflow-y:hidden!important; }
+/* Hidden full-screen sheets must never intercept wheel/touch input. */
+#navOverlay:not(.open),#contactModal:not(.open){pointer-events:none!important;}
+#navOverlay.open,#contactModal.open{pointer-events:auto!important;}
+/* content-visibility:auto uses a placeholder height for offscreen sections;
+   prevent position jumps when directly navigating to a section from the navbar. */
+#about,#services,#works{content-visibility:visible!important;contain-intrinsic-size:none!important;}
+/* WhatsApp is an active first-class contact channel. */
+#contactModal .contact-choice-whatsapp{border-color:rgba(43,196,137,.48)!important;background:rgba(15,75,68,.62)!important;}
+#contactModal .contact-choice-whatsapp:hover{background:rgba(18,100,87,.75)!important;border-color:rgba(64,220,158,.72)!important;}
+#contactModal .contact-choice-whatsapp .contact-app-icon.whatsapp{color:#62e9ad!important;}
+#contactModal .contact-choice-whatsapp .contact-choice-title{color:#f0fff8!important;}
+#contact .contact-whatsapp{display:inline-flex;align-items:center;gap:.45rem;color:#82f1b6;border-bottom-color:rgba(84,225,157,.45);}
+#contact .contact-whatsapp:hover{color:#a3ffd2;}
+#contact .contact-whatsapp .icon{width:1.08rem;height:1.08rem;}
+.brief-wa-fallback{color:#5ee4bc;text-decoration:underline;text-underline-offset:3px;font-weight:700;}
+.brief-wa-fallback:hover{color:#a8ffe2;}

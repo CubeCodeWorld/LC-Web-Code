@@ -1,0 +1,90 @@
+/* LC WEB CODE V2 - Revision 9: fixed native navbar scrolling, responsive navigation, live clock. */
+/* Only actual open sheets lock scrolling. Do not collapse the document height. */
+html.no-scroll{height:auto!important;position:static!important;overflow:hidden!important;}
+html:not(.no-scroll){overflow-y:auto!important;}
+
+/* Keep the header full-width after section navigation, avoiding a cramped 1180px scrolled state. */
+#header .header-in,#header.scrolled .header-in{
+  width:calc(100% - 2rem)!important;
+  max-width:none!important;
+  margin:.65rem auto 0!important;
+  padding:.64rem 1.05rem!important;
+  gap:.9rem!important;
+}
+#header .brand-btn{flex:0 0 auto;min-width:0;}
+#header nav.primary{min-width:0;flex:0 1 auto;}
+#header nav.primary ul{gap:clamp(.1rem,.55vw,.85rem)!important;flex-wrap:nowrap;align-items:center;}
+#header nav.primary .nav-item{padding-inline:clamp(.17rem,.5vw,.62rem)!important;white-space:nowrap;}
+#header nav.primary .nav-item span{font-size:clamp(.70rem,.82vw,.86rem)!important;}
+#header .header-right{flex:0 0 auto;gap:.52rem!important;min-width:0;}
+
+/* Return the original time-and-date component; compact it according to available space. */
+#header .clock,#header.scrolled .clock{
+  display:inline-flex!important;align-items:center;flex:0 0 auto;gap:.52rem!important;
+  padding:.46rem .63rem!important;min-height:2.54rem;
+  border-radius:.82rem;
+  white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+#header .clock-live{display:block;width:.42rem;height:.42rem;flex:0 0 auto;border-radius:50%;background:#3ce7d5;box-shadow:0 0 0 3px rgba(60,231,213,.1),0 0 12px rgba(60,231,213,.42);}
+#header .clock-stack{display:flex;flex-direction:column;gap:.05rem;align-items:flex-start;}
+#header .clock .muted{font-size:.56rem!important;line-height:1.1!important;letter-spacing:.075em;text-transform:uppercase;}
+#header .clock .time{font-size:.83rem!important;line-height:1.08!important;min-width:0!important;letter-spacing:.045em;font-weight:650!important;}
+#header .clock-date{display:block;color:rgba(192,220,239,.81);font-size:.68rem;font-weight:500;}
+
+/* Desktop & tablets have visible primary navigation; the hamburger is for phones only. */
+@media (min-width:768px){
+  #header nav.primary{display:block!important;}
+  #header .menu-btn,#header.scrolled .menu-btn{display:none!important;}
+}
+@media (min-width:768px) and (max-width:1599px){
+  #header .clock-date{display:none;}
+}
+@media (min-width:768px) and (max-width:1199px){
+  #header .header-quick-contact{display:none!important;}
+  #header .clock .muted{display:none;}
+  #header .clock,#header.scrolled .clock{padding:.42rem .47rem!important;gap:.35rem!important;}
+  #header .clock .time{font-size:.76rem!important;}
+  #header .brand-btn>span{font-size:.78rem!important;letter-spacing:.01em!important;}
+  #header .brand-btn .brand-logo{width:3.15rem!important;height:2.1rem!important;}
+  #header .header-in,#header.scrolled .header-in{gap:.48rem!important;padding:.55rem .68rem!important;}
+  #header nav.primary ul{gap:0!important;}
+  #header nav.primary .nav-item{padding-inline:.28rem!important;}
+  #header nav.primary .nav-item span{font-size:.72rem!important;}
+  #header .header-right{gap:.3rem!important;}
+  #header .lang-switch{padding:.4rem .42rem!important;}
+}
+@media (min-width:768px) and (max-width:940px){
+  #header .brand-btn>span{display:none!important;}
+  #header .clock-live{display:none;}
+  #header .header-in,#header.scrolled .header-in{width:calc(100% - 1rem)!important;}
+}
+@media (max-width:767px){
+  #header nav.primary{display:none!important;}
+  #header .menu-btn,#header.scrolled .menu-btn{display:inline-flex!important;}
+  #header .header-quick-contact{display:none!important;}
+  #header .brand-btn>span{display:none!important;}
+  #header .header-in,#header.scrolled .header-in{width:calc(100% - .8rem)!important;padding:.48rem .55rem!important;margin:.38rem auto 0!important;gap:.35rem!important;}
+  #header .header-right{gap:.32rem!important;}
+  #header .brand-btn .brand-logo{width:3.2rem!important;height:2.05rem!important;}
+  #header .clock,#header.scrolled .clock{padding:.37rem .42rem!important;min-height:2.02rem;gap:.32rem!important;border-radius:.65rem;}
+  #header .clock .muted,#header .clock-date{display:none!important;}
+  #header .clock-live{width:.34rem;height:.34rem;}
+  #header .clock .time{font-size:.66rem!important;letter-spacing:.012em;}
+  #header .menu-btn span{padding:.46rem .48rem!important;}
+  #header .menu-word{display:none!important;}
+  #header .lang-switch{min-height:2.02rem!important;padding:.38rem .36rem!important;}
+}
+@media (max-width:360px){
+  #header .brand-btn .brand-logo{width:2.6rem!important;height:1.9rem!important;}
+  #header .clock-live{display:none!important;}
+  #header .clock,#header.scrolled .clock{padding:.33rem .34rem!important;}
+  #header .clock .time{font-size:.61rem!important;}
+  #header .lang-switch{padding:.32rem .25rem!important;}
+  #header .lang-switch .lang-code{min-width:1.3rem!important;padding:.16rem!important;}
+  #header .menu-btn span{padding:.4rem!important;}
+}
+
+/* Both sheets must be above the fixed header: otherwise Close can become unclickable. */
+#navOverlay{z-index:220!important;}
+#navOverlay.open{overflow-y:auto;overscroll-behavior:contain;}
+#contactModal{z-index:230!important;}

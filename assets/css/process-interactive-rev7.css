@@ -1,0 +1,67 @@
+/* LC WEB CODE — Revision 7: compact, clickable "How We Work" stages.
+   Visual language follows the original Discover/Design/Develop/Deliver strip. */
+#process .process-interactive{width:100%;min-width:0}
+#process .process-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}
+#process .process-step{
+  appearance:none;-webkit-appearance:none;position:relative;isolation:isolate;
+  display:flex;justify-content:center;align-items:center;text-align:center;
+  width:100%;min-width:0;min-height:7.1rem;padding:1.15rem 2rem;
+  border:1px solid rgba(135,213,255,.19);border-radius:1.13rem;
+  font-family:inherit;font-size:clamp(1.06rem,1.72vw,1.85rem);
+  font-weight:700;line-height:1.17;letter-spacing:-.052em;
+  cursor:pointer;touch-action:manipulation;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  transition:transform .3s cubic-bezier(.2,.85,.2,1),box-shadow .3s ease,border-color .3s ease,filter .3s ease;
+}
+#process .process-step.light{background:linear-gradient(115deg,#edf9ff,#bddcff);color:#07172b}
+#process .process-step.accent{background:linear-gradient(125deg,#0cc4ff,#1763ff);color:#fff}
+#process .process-step.dark{background:#081a2e;color:#f3faff}
+#process .process-step.ghost{
+  background:repeating-linear-gradient(135deg,rgba(215,247,255,.09) 0,rgba(215,247,255,.09) 2px,rgba(5,20,35,.74) 2px,rgba(5,20,35,.74) 13px);color:#f3faff
+}
+#process .process-step-name{min-width:0;overflow-wrap:break-word}
+#process .process-step-toggle{
+  position:absolute;right:.72rem;bottom:.55rem;width:1.25rem;height:1.25rem;
+  display:grid;place-items:center;font-size:.95rem;font-weight:400;line-height:1;
+  opacity:.56;transition:transform .25s ease,opacity .25s ease
+}
+#process .process-step:hover{transform:translateY(-3px);border-color:rgba(79,209,255,.68);box-shadow:0 12px 27px rgba(0,123,228,.18),inset 0 1px 0 rgba(255,255,255,.1)}
+#process .process-step:focus-visible{outline:3px solid #63dcff;outline-offset:4px}
+#process .process-step[aria-expanded="true"]{border-color:#4bcdfb;box-shadow:0 0 0 2px rgba(50,205,255,.32),0 15px 33px rgba(0,116,227,.18)}
+#process .process-step[aria-expanded="true"] .process-step-toggle{transform:rotate(45deg);opacity:1}
+#process .process-detail-stack{min-width:0}
+#process .process-detail[hidden]{display:none!important}
+#process .process-detail{
+  display:grid;grid-template-columns:5rem minmax(0,1fr) 2rem;gap:1.35rem;align-items:center;
+  margin-top:1rem;padding:1.6rem 1.9rem;
+  border:1px solid rgba(87,197,255,.31);border-radius:1.05rem;
+  background:linear-gradient(110deg,rgba(11,43,72,.94),rgba(5,24,46,.95));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 15px 40px rgba(0,0,0,.12);
+  animation:processDetailIn .38s cubic-bezier(.2,.8,.2,1) both;
+}
+#process .process-detail-index{color:#48d0ff;font-size:.79rem;font-weight:700;letter-spacing:.1em;white-space:nowrap}
+#process .process-detail-copy{min-width:0}
+#process .process-detail-copy h3{color:#f0f9ff;font-size:clamp(1.12rem,1.55vw,1.55rem);letter-spacing:-.035em;line-height:1.2;font-weight:650;margin:0 0 .4rem}
+#process .process-detail-copy p{color:#b8d1e6;font-size:.94rem;line-height:1.65;margin:0;max-width:60rem}
+#process .process-detail-mark{color:#6bcdf2;font-size:1.3rem;text-align:right}
+#process .process-hint{margin:1rem 0 0;text-align:center;color:#7799b3;font-size:.78rem;line-height:1.6;letter-spacing:.01em}
+@keyframes processDetailIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:880px){
+ #process .process-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+ #process .process-step{min-height:6rem;font-size:clamp(1rem,3vw,1.5rem)}
+}
+@media(max-width:540px){
+ #process .process-steps{gap:.65rem}
+ #process .process-step{min-height:5.1rem;padding:.95rem 1.3rem;font-size:clamp(1rem,4.3vw,1.25rem);border-radius:.95rem}
+ #process .process-step-toggle{right:.38rem;bottom:.28rem;font-size:.83rem}
+ #process .process-detail{grid-template-columns:1fr auto;gap:.7rem;margin-top:.75rem;padding:1.15rem 1.2rem}
+ #process .process-detail-index{grid-column:1 / -1;font-size:.72rem}
+ #process .process-detail-copy h3{font-size:1.06rem}
+ #process .process-detail-copy p{font-size:.86rem}
+ #process .process-hint{font-size:.72rem}
+}
+@media(hover:none){#process .process-step:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){
+ #process .process-step,#process .process-step-toggle{transition:none}
+ #process .process-detail{animation:none}
+}

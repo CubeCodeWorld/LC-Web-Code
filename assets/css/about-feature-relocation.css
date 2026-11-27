@@ -1,0 +1,123 @@
+/* LC WEB CODE V2 — About Us feature relocation.
+   The original functional slider and technology card moved here from the hero.
+   Overrides are scoped to #about to preserve the remaining site. */
+
+#about .agency-about-detail { min-width:0; }
+#about .about-feature-stack { display:flex; flex-direction:column; gap:1.25rem; width:100%; max-width:34rem; }
+#about .about-feature-stack .hero-card,
+#about .about-feature-stack .skills-card {
+  display:block;
+  width:100%!important;
+  max-width:none!important;
+  margin:0;
+  opacity:1!important;
+  transform:none!important;
+  background:rgba(5,19,36,.84)!important;
+  border:1px solid rgba(76,198,255,.34)!important;
+  box-shadow:0 15px 46px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.09)!important;
+  backdrop-filter:blur(18px) saturate(126%)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(126%)!important;
+}
+#about .about-feature-stack .hero-card { border-radius:1.5rem; padding:.65rem; }
+#about .about-feature-stack .hero-card-row { min-height:9.25rem; display:flex; gap:.65rem; }
+#about .about-feature-stack .hero-tile {
+  flex:0 0 26%; width:auto; min-width:0; height:auto; aspect-ratio:auto;
+  align-self:stretch; background:linear-gradient(140deg,#081e3d,#0b396e)!important;
+  color:#2bd5ff!important; border:1px solid rgba(65,202,255,.2);
+  border-radius:1rem;
+}
+#about .about-feature-stack .hero-panel {
+  flex:1; min-width:0; padding:1.1rem;
+  background:rgba(13,37,62,.94)!important; color:#e4f7ff!important;
+  border-radius:1rem;
+}
+#about .about-feature-stack .hero-visual { color:#3ad8ff!important; }
+#about .about-feature-stack .hero-visual .visual-soft { fill:rgba(22,163,255,.15)!important; }
+#about .about-feature-stack .slide-caption,
+#about .about-feature-stack .skills-card .partners-label {
+  color:#8cbcd9!important; text-transform:uppercase;
+  font-weight:700!important; letter-spacing:.13em;
+}
+#about .about-feature-stack .slide-title {
+  max-width:16rem; font-size:1.04rem; line-height:1.35;
+  font-weight:600; color:#f1faff!important;
+}
+#about .about-feature-stack .dot { background:rgba(153,215,255,.25)!important; }
+#about .about-feature-stack .dot.active { background:#22d3ff!important; }
+#about .about-feature-stack .circle-btn {
+  width:2rem; height:2rem; background:#103658!important; color:#e5faff!important;
+  box-shadow:inset 0 0 0 1px rgba(115,216,255,.3)!important;
+}
+#about .about-feature-stack .circle-btn:hover { background:#165481!important; }
+#about .about-feature-stack .skills-card { padding:1.2rem!important; }
+#about .about-feature-stack .skills-card::before {
+  background:linear-gradient(145deg,rgba(17,125,220,.12),rgba(2,10,20,.08))!important;
+}
+#about .about-feature-stack .skills-card .partners-label {
+  text-align:left!important; margin-bottom:1rem!important; font-size:.72rem!important;
+}
+#about .about-feature-stack .skills-card .skill-grid {
+  grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:.65rem!important;
+}
+#about .about-feature-stack .skills-card .skill-item {
+  color:#e6f9ff!important;
+  background:rgba(15,68,106,.33)!important;
+  border:1px solid rgba(108,206,255,.12)!important;
+  padding:.48rem .56rem!important;
+  font-size:.72rem!important;
+}
+#about .about-feature-stack .skills-card .skill-item:hover { background:rgba(30,116,167,.5)!important; }
+#about .about-feature-stack .skills-card .skill-logos { background:rgba(240,250,255,.96)!important; }
+#about .about-feature-stack .skills-more-row { border-color:rgba(159,220,255,.2)!important; }
+#about .about-feature-stack .skills-more-btn {
+  background:linear-gradient(95deg,#075589,#1477cc)!important;
+  border:1px solid rgba(103,215,255,.35)!important; color:#fff!important;
+}
+#about .about-description { padding-top:1.65rem; }
+/* The old About artwork is deliberately replaced; no orbit artwork is duplicated. */
+@media(max-width:900px) {
+  #about .agency-about-detail { display:block; }
+  #about .about-feature-stack { max-width:38rem; }
+}
+@media(max-width:767px) {
+  #about .about-feature-stack { gap:1rem; }
+  #about .about-feature-stack .hero-card-row { min-height:7rem; }
+  #about .about-feature-stack .hero-panel { padding:.85rem; }
+  #about .about-feature-stack .slide-title { font-size:.95rem; }
+  #about .about-feature-stack .skills-card { padding:1rem!important; }
+}
+@media(max-width:430px) {
+  #about .about-feature-stack .hero-tile { flex-basis:24%; }
+  #about .about-feature-stack .hero-card-row { min-height:7rem; gap:.5rem; }
+  #about .about-feature-stack .hero-panel { padding:.72rem; }
+  #about .about-feature-stack .slide-title { font-size:.86rem; }
+  #about .about-feature-stack .slide-caption { font-size:.56rem; }
+  #about .about-feature-stack .skills-card .skill-grid { grid-template-columns:1fr!important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #about .about-feature-stack .hero-card,
+  #about .about-feature-stack .skills-card { transition:none!important; }
+}
+
+/* REV 3: Company Overview now belongs to the left About Us narrative, before motto.
+   Right column stays reserved for feature slider and technology panel. */
+#about .agency-about-lead { min-width:0; }
+#about .agency-about-lead .about-description {
+  max-width:34rem;
+  padding:1.95rem 0 0;
+}
+#about .agency-about-lead .about-description h3 {
+  margin:0 0 .85rem;
+}
+#about .agency-about-lead .about-description p {
+  max-width:32rem;
+  font-size:clamp(.94rem,1.18vw,1.02rem);
+  line-height:1.85;
+}
+#about .agency-about-lead .about-micro {
+  margin-top:1.9rem;
+}
+@media(max-width:767px) {
+  #about .agency-about-lead .about-description { padding-top:1.6rem; }
+  #about .agency-about-lead .about-micro { margin-top:1.5rem; }
+}

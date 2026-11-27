@@ -1,0 +1,229 @@
+/* REV 4: Increased hero video vibrance while keeping headline contrast. */
+/* ==========================================================
+   LC WEB CODE / TECH IDENTITY - 21 November 2026
+   Brand-only theme layer. Portfolio content and demo behavior
+   remain in the existing stylesheet and JavaScript.
+   ========================================================== */
+:root{
+  --background:#050a14;
+  --foreground:#f2f9ff;
+  --ink:#050c18;
+  --muted:#a8bfd1;
+  --subtle:#7e99ac;
+  --line:rgba(161,220,255,.19);
+  --surface:#0e1a2b;
+  --surface-2:#122338;
+  --accent:#13caff;
+  --accent-from:#18d8ff;
+  --accent-to:#1566f5;
+  --hero-to:#030814;
+  --lc-blue:#13caff;
+  --lc-electric:#2476ff;
+  --lc-text:#eef7ff;
+  --lc-muted:#9fb5ca;
+}
+html{background:#050a14;color-scheme:dark}
+body{background:#050a14!important;color:var(--lc-text)!important}
+:focus-visible{outline:2px solid #4ee6ff!important;outline-offset:3px!important}
+::selection{background:rgba(19,202,255,.35);color:#fff}
+
+/* Electric-blue pinstripes: a fine technical pattern, not a busy wallpaper. */
+#about,#works,#services,.create-band,.stats-wrap{background-color:#060d19!important;color:var(--lc-text)!important}
+#about{
+  background-image:radial-gradient(ellipse at 13% 34%,rgba(11,83,154,.19),transparent 53%),repeating-linear-gradient(90deg,transparent 0,transparent 91px,rgba(209,235,255,.037) 92px,transparent 93px)!important;
+}
+#works{
+  background-image:radial-gradient(ellipse at 86% 0%,rgba(11,94,208,.15),transparent 48%),repeating-linear-gradient(90deg,transparent 0,transparent 91px,rgba(209,235,255,.03) 92px,transparent 93px)!important;
+}
+#services{
+  background-image:radial-gradient(ellipse at 13% 94%,rgba(7,95,207,.14),transparent 55%),repeating-linear-gradient(90deg,transparent 0,transparent 91px,rgba(209,235,255,.032) 92px,transparent 93px)!important;
+}
+.create-band,.stats-wrap{background-image:linear-gradient(180deg,#060d19,#091323)!important}
+
+/* Logo supplied by user: wide circuit mark, not a circular avatar. */
+.brand-logo,.brand-btn .brand-logo,.footer-brand .brand-logo{
+  width:4.1rem!important;height:2.6rem!important;object-fit:contain!important;
+  flex-shrink:0;padding:0!important;background:#01050b!important;border:1px solid rgba(45,190,255,.28)!important;
+  border-radius:.64rem!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.03),0 0 16px rgba(13,143,255,.13)!important;
+}
+.brand-btn,.footer-brand{gap:.65rem!important}
+.brand-btn>span,.footer-brand>span{color:#f5fbff!important;letter-spacing:.035em!important;font-weight:700!important;white-space:nowrap}
+
+/* Header is translucent black in both initial and scrolled states. */
+#header,#header.scrolled{color:#f5fbff!important;text-shadow:none!important}
+#header .header-in,#header.scrolled .header-in{
+  background:rgba(3,9,20,.83)!important;border:1px solid rgba(35,174,253,.24)!important;
+  box-shadow:0 15px 60px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.045)!important;
+  backdrop-filter:blur(22px) saturate(125%)!important;-webkit-backdrop-filter:blur(22px) saturate(125%)!important;
+}
+#header .header-in::before{
+  content:"";position:absolute;inset:0 auto 0 1.5rem;width:4rem;pointer-events:none;
+  border-top:1px solid rgba(255,255,255,.65);opacity:.55;
+}
+#header .nav-item span,#header.scrolled .nav-item span,#header .brand-btn,#header.scrolled .brand-btn{color:#f5fbff!important}
+#header .nav-item[aria-current="page"] span{color:#62ddff!important}
+#header .clock,#header.scrolled .clock,#header .menu-btn,#header.scrolled .menu-btn,#header .lang-switch,#header.scrolled .lang-switch{
+  color:#e7f9ff!important;background:rgba(16,43,68,.64)!important;border:1px solid rgba(90,203,255,.23)!important;
+}
+#header .clock .muted,#header.scrolled .clock .muted{color:rgba(188,221,241,.7)!important}
+#header .clock .time,#header.scrolled .clock .time{color:#fff!important}
+#header .menu-btn:hover,#header.scrolled .menu-btn:hover{background:rgba(31,116,176,.43)!important}
+#header .lang-switch .lang-code.active,#header.scrolled .lang-switch .lang-code.active{background:rgba(36,165,236,.28)!important;color:#fff!important}
+#header .lang-switch .lang-code:not(.active){color:#aac5d8!important}
+
+/* Cinematic hero uses the exact uploaded video on a seamless loop. */
+#home{background:#040914!important;min-height:100svh;border-bottom:1px solid rgba(37,185,249,.38)}
+#home .liquid{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  min-height:100%!important;background:#020713!important;overflow:hidden;
+}
+#home .liquid::after{display:none!important}
+#home .liquid .hero-video{
+  position:absolute!important;inset:0!important;display:block!important;
+  width:100%!important;height:100%!important;max-width:none!important;
+  object-fit:cover!important;object-position:50% 50%!important;
+  filter:saturate(1.42) contrast(1.12) brightness(1.20);
+  transform:translateZ(0);pointer-events:none;
+}
+/* Readability stays strong while the middle and right of the video remain visible. */
+#home .vignette{
+  display:block!important;position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(2,7,18,.93) 0%,rgba(2,8,19,.86) 23%,rgba(2,8,19,.55) 37%,rgba(2,8,19,.18) 57%,rgba(2,8,19,.025) 80%),
+             linear-gradient(180deg,rgba(2,7,18,.14) 0%,transparent 34%,rgba(2,7,18,.07) 68%,rgba(2,7,18,.58) 100%)!important;
+}
+/* Thin horizontal/vertical white pinstripes create the requested tech feel. */
+#home::after{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.17;
+  background:repeating-linear-gradient(90deg,transparent 0,transparent 119px,rgba(224,248,255,.2) 120px,transparent 121px),
+             repeating-linear-gradient(0deg,transparent 0,transparent 119px,rgba(224,248,255,.12) 120px,transparent 121px);
+  mask-image:linear-gradient(90deg,#000,transparent 75%);
+}
+#home .hero-grid{position:relative;z-index:20}
+#home .watermark{display:none!important}
+#home .hero-eyebrow,#home .hero-left .hero-eyebrow{color:#bcecff!important;letter-spacing:.055em;text-shadow:0 1px 20px rgba(0,0,0,.5)}
+#home .hero-eyebrow::before{background:#20d9ff!important;box-shadow:0 0 0 5px rgba(30,177,255,.12),0 0 22px rgba(30,177,255,.72)!important}
+#home .headline{color:#f8fbff!important;text-shadow:0 6px 34px rgba(0,0,0,.7)!important}
+#home .headline .line:nth-child(2){color:#8ee8ff!important}
+#home .stars{color:#17cfff!important}
+#home .rating-copy{color:#f4faff!important}
+#home .pill.dark .pill-in{background:linear-gradient(110deg,#0baedc,#1764ec)!important;background:linear-gradient(110deg,#08b9e9,#165fea)!important;color:white!important;box-shadow:0 12px 38px rgba(7,112,234,.26)}
+#home .pill.dark .arrow-badge{background:rgba(255,255,255,.95)!important;color:#074778!important}
+#home .pill.outline .pill-in{background:rgba(3,18,35,.69)!important;color:#effbff!important;border-color:rgba(107,214,255,.5)!important}
+#home .pill.outline .arrow-badge{background:rgba(21,117,202,.48)!important;color:#fff!important}
+#home .status-bar{background:rgba(2,11,24,.74)!important;border-top:1px solid rgba(70,210,255,.24)!important;color:#ddf8ff!important}
+#home .status-bar span{color:inherit!important}
+
+/* Glassy blue info tiles. Content stays identical. */
+#home .hero-card,#home .skills-card{
+  background:rgba(5,19,36,.84)!important;border:1px solid rgba(76,198,255,.34)!important;
+  box-shadow:0 15px 46px rgba(0,0,0,.37),inset 0 1px 0 rgba(255,255,255,.09)!important;
+  backdrop-filter:blur(18px) saturate(126%)!important;-webkit-backdrop-filter:blur(18px) saturate(126%)!important;
+}
+#home .hero-panel{background:rgba(13,37,62,.94)!important;color:#e4f7ff!important}
+#home .hero-tile{background:linear-gradient(140deg,#081e3d,#0b396e)!important;color:#2bd5ff!important;border:1px solid rgba(65,202,255,.20)}
+#home .hero-visual{color:#3ad8ff!important}
+#home .hero-visual .visual-soft{fill:rgba(22,163,255,.15)!important}
+#home .slide-caption,#home .skills-card .partners-label{color:#8cbcd9!important}
+#home .slide-title{color:#f1faff!important}
+#home .dot{background:rgba(153,215,255,.25)!important}
+#home .dot.active{background:#22d3ff!important}
+#home .circle-btn{background:#103658!important;color:#e5faff!important;box-shadow:inset 0 0 0 1px rgba(115,216,255,.2)!important}
+#home .skills-card::before{background:linear-gradient(145deg,rgba(17,125,220,.12),rgba(2,10,20,.08))!important}
+#home .skills-card .skill-item{color:#e6f9ff!important;background:rgba(15,68,106,.33)!important;border:1px solid rgba(108,206,255,.12)!important}
+#home .skills-card .skill-item:hover{background:rgba(30,116,167,.5)!important}
+#home .skills-card .skill-logos{background:rgba(240,250,255,.96)!important}
+#home .skills-more-row{border-color:rgba(159,220,255,.2)!important}
+#home .skills-more-btn{background:linear-gradient(95deg,#075589,#1477cc)!important;border:1px solid rgba(103,215,255,.35)!important;color:#fff!important}
+
+/* Profile, section labels, highlights. */
+#about .eyebrow,#works .eyebrow,#services .eyebrow{color:#8adfff!important}
+#about .eyebrow::before,#works .eyebrow::before,#services .eyebrow::before{background:#15c9ff!important}
+#about .word-reveal,#works .section-title,#services .services-title{color:#f0f9ff!important}
+#about .word-reveal .muted-word{color:#8da8bb!important}
+#about .about-footer{border-top-color:rgba(114,195,241,.19)!important}
+#about .about-location{background:rgba(9,36,62,.88)!important;border:1px solid rgba(64,184,250,.32)!important;color:#f0faff!important}
+#about .big-globe{color:rgba(36,159,233,.12)!important}
+#about .profile-icon-svg{filter:drop-shadow(0 1rem 2rem rgba(0,0,0,.22))}
+#about .profile-icon .wash{fill:#0e2847!important;stroke:#2f6c9b!important}
+#about .profile-icon .sketch{stroke:#b9e6ff!important}
+#about .profile-icon .sketch.soft{stroke:#8cb4d4!important}
+#about .profile-icon .sketch.accent{stroke:#25ccff!important}
+#about .profile-icon .ink-fill{fill:#eaf8ff!important}
+#about .profile-icon .soft-fill{fill:#133c60!important}
+#about .profile-icon .accent-fill{fill:#16c5ff!important}
+#about .profile-icon .micro{fill:#a2e4ff!important}
+#about .social-label{color:#9db8cc!important}
+#about .social{background:#0d2846!important;color:#bbecff!important;border:1px solid rgba(73,196,255,.24)!important}
+#about .social:hover{background:#135080!important;color:white!important}
+
+/* Four stage strips: black/blue/white diagonal edges. */
+.create-band .band-tile{border:1px solid rgba(135,213,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.create-band .band .light{background:linear-gradient(115deg,#ecf8ff,#badbff)!important;color:#05152a!important}
+.create-band .band .accent{background:linear-gradient(125deg,#08c7ff,#1961ff)!important;color:#fff!important}
+.create-band .band .dark{background:#07182c!important;color:#f3faff!important}
+.create-band .band .ghost{background:repeating-linear-gradient(135deg,rgba(215,247,255,.09) 0,rgba(215,247,255,.09) 2px,rgba(5,20,35,.74) 2px,rgba(5,20,35,.74) 13px)!important;color:#eff8ff!important}
+
+/* Work cards keep their project-specific artwork. */
+#works .eyebrow.box{background:rgba(6,44,75,.48)!important;border:1px solid rgba(66,187,255,.25)!important}
+#works .work-card{border:1px solid rgba(98,192,251,.17)!important;box-shadow:0 18px 50px rgba(0,0,0,.25)!important}
+#works .work-card:hover{border-color:rgba(57,212,255,.48)!important;box-shadow:0 22px 70px rgba(0,48,102,.30)!important}
+#works .work-badge{background:rgba(16,117,189,.45)!important;border:1px solid rgba(92,213,255,.3)!important}
+#works .project-action.live{background:linear-gradient(105deg,#16c2f3,#2175ff)!important;border-color:rgba(117,227,255,.55)!important;color:white!important}
+
+/* Service rows become fine blue-grid dividers with white body type. */
+#services .service-item{border-top:1px solid rgba(107,196,244,.2)!important}
+#services .service-item:first-child{border-top:0!important}
+#services .service-row{color:#eef7ff!important}
+#services .service-row:hover{background:rgba(13,56,90,.64)!important}
+#services .service-index{color:#35d6ff!important}
+#services .service-desc{color:#a0bcd1!important}
+#services .service-arrow{background:#11395c!important;border:1px solid rgba(93,201,255,.27)!important;color:#c7f2ff!important}
+
+/* Partner cards remain bright enough for their original brand logos. */
+.stats-wrap .stats-panel{background:linear-gradient(150deg,#0a1b32,#060e1c)!important;border:1px solid rgba(79,178,255,.25)!important;box-shadow:0 22px 65px rgba(0,0,0,.27)!important}
+.stats-wrap .clients-panel::after{background:radial-gradient(circle,rgba(8,142,237,.17),transparent 72%)!important}
+.stats-wrap .clients-panel .stats-title{color:#f4faff!important}
+.stats-wrap .client-logo-card{border:1px solid rgba(104,199,255,.2)!important;background:#edf7ff!important;box-shadow:0 12px 26px rgba(0,0,0,.24)!important}
+.stats-wrap .client-logo-card:hover{background:#fff!important;border-color:#38d5ff!important}
+
+footer{background:#030916!important;border-top:1px solid rgba(55,189,255,.35)!important}
+footer .footer-citylights{opacity:.15!important;filter:hue-rotate(155deg) saturate(1.2) brightness(.65)!important}
+footer .footer-citylights::after{background:linear-gradient(180deg,rgba(3,9,22,.90),rgba(3,9,22,.72) 42%,#030916 100%)!important}
+footer .footer-cta{border-bottom-color:rgba(141,207,255,.18)!important}
+footer .footer-cta h2{color:#f4faff!important}
+footer .footer-cta .pill.light .pill-in{background:linear-gradient(110deg,#17c3f7,#1b66ed)!important;color:#fff!important}
+footer .footer-cta .pill.light .arrow-badge{background:#eafaff!important;color:#0d5791!important}
+footer .footer-col .col-title{color:#53d8ff!important}
+footer .footer-tag,footer .footer-col a{color:#b0c5da!important}
+footer .legal{border-top:1px solid rgba(138,209,255,.19)!important}
+
+/* Menu and contact sheet retain every existing interaction. */
+#navOverlay{background:linear-gradient(138deg,#040a16,#081c38)!important;color:#eef9ff!important}
+#navOverlay .overlay-nav button:hover,#navOverlay .overlay-nav button:hover .idx{color:#37d8ff!important}
+#contactModal .modal{background:linear-gradient(140deg,#0c2037,#061322)!important;color:#f0faff!important;border:1px solid rgba(85,193,255,.36)!important;box-shadow:0 3rem 7rem rgba(0,0,0,.7)!important}
+#contactModal .modal-kicker{color:#8fdfff!important}
+#contactModal .modal-kicker::before{background:#1cd9ff!important}
+#contactModal .modal-close{background:rgba(23,81,124,.72)!important;color:#eafaff!important}
+#contactModal .contact-choice{background:rgba(13,41,67,.89)!important;border:1px solid rgba(74,166,222,.27)!important}
+#contactModal .contact-choice:hover{background:rgba(18,64,102,.97)!important;border-color:#29caff!important}
+#contactModal .contact-choice-title{color:#f3fbff!important}
+#contactModal .contact-choice-value,#contactModal .contact-note{color:#a7bed1!important}
+#contactModal .contact-choice-arrow{background:#14476d!important;color:#d4f7ff!important;box-shadow:0 0 0 1px rgba(97,200,255,.25)!important}
+#contactModal .contact-note{border-top-color:rgba(130,209,255,.2)!important}
+
+@media(max-width:767px){
+  #home{min-height:100svh!important;background:#040914!important}
+  #home .liquid{height:100%!important;min-height:100%!important}
+  #home .liquid .hero-video{height:100%!important;width:100%!important;object-fit:cover!important;object-position:58% 50%!important}
+  #home .vignette{background:linear-gradient(180deg,rgba(2,8,20,.57),rgba(2,8,20,.32) 25%,rgba(2,8,20,.52) 69%,rgba(4,9,20,.93) 100%),linear-gradient(90deg,rgba(2,8,20,.58),rgba(2,8,20,.08))!important}
+  #home::after{opacity:.11}
+  #home .hero-grid{padding-top:7.5rem!important}
+  #home .hero-card,#home .skills-card{background:rgba(5,19,36,.92)!important}
+  #home .headline{max-width:13ch!important}
+  .brand-logo,.brand-btn .brand-logo,.footer-brand .brand-logo{width:3rem!important;height:2.12rem!important}
+  .brand-btn>span,.footer-brand>span{font-size:.9rem!important;letter-spacing:0!important}
+  #header .header-in::before{left:.8rem;width:1.6rem}
+}
+@media(prefers-reduced-motion:reduce){
+  #home .liquid .hero-video{filter:saturate(1.28) contrast(1.1) brightness(1.12)}
+}
